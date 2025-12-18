@@ -1,0 +1,382 @@
+Step 1 – Variables and Data Types
+
+1.Personal Info Collector – ask for user input and print formatted results
+
+first_name = input("What's your first name? ")
+last_name = input("What's your last name? ")
+age = input("How old are you?")
+university_name = input("Which university do you study at? ")
+
+print("**Profile**")
+print(f"Full Name: {first_name} {last_name}")
+print(f"Age: {age}")
+print(f"University: {university_name}")
+
+Output:
+What's your first name? Zeynep Selin
+What's your last name? Buyruk
+How old are you?21
+Which university do you study at? Uskudar University
+**Profile**
+Full Name: Zeynep Selin Buyruk
+Age: 21
+University: Uskudar University
+
+
+
+
+
+2.Data Type Detector – use type() to print the type of several variables.
+ 
+personal_info = {
+    "name": "Zeynep Selin",
+    "age": 21,
+    "active_student": True,
+    "gpa": 3.0,
+    "student_id": 230201030,
+    "department": "Computer Engineering" 
+}
+print(f"Type: {type(personal_info['name'])}")
+print(f"Type: {type(personal_info['age'])}")
+print(f"Type: {type(personal_info['active_student'])}")
+print(f"Type: {type(personal_info['gpa'])}")
+print(f"Type: {type(personal_info['student_id'])}")
+print(f"Type: {type(personal_info['department'])}")
+
+Output:
+Type: <class 'str'>
+Type: <class 'int'>
+Type: <class 'bool'>
+Type: <class 'float'>
+Type: <class 'int'>
+Type: <class 'str'>
+
+
+
+
+
+
+3. Temperature Converter – convert between Celsius and Fahrenheit
+
+celsius_temp = float(input("Enter temperature in Celsius: "))
+fahrenheit_output = (celsius_temp * 1.8) + 32
+print(f"{celsius_temp} Celsius is equal to {fahrenheit_output} Fahrenheit")
+
+fahrenheit_temp = float(input("Enter temperature in Fahrenheit: "))
+celsius_output = (fahrenheit_temp - 32) / 1.8
+print(f"{fahrenheit_temp} Fahrenheit is equal to {celsius_output} Celsius")
+
+Output:
+Enter temperature in Celsius: 25
+25.0 Celsius is equal to 77.0 Fahrenheit
+Enter temperature in Fahrenheit: 80
+80.0 Fahrenheit is equal to 26.666666666666664 Celsius
+
+4. Data Swapping Challenge – swap two variables without using a thirdone.
+
+x = input("Please enter a value for x: ")
+y = input("Please enter a value for y: ")
+
+print(f"Before Swap: x = {x}, y = {y}")
+x, y = y, x
+print(f"After Swap : x = {x}, y = {y}")
+
+Output:
+Please enter a value for x: 5
+Please enter a value for y: 10
+Before Swap: x = 5, y = 10
+After Swap : x = 10, y = 5
+
+
+Step 2 – Data Structures in Python
+
+1.Student Grades with Lists – store names and grades, calculate average
+
+student_names = "Zeynep","Fatma","Meryem"
+exam_grades = 90 , 95 , 100
+avarage_grade = sum(exam_grades)/len(exam_grades)
+print(f"Student Name: {student_names}")
+print(f"Exam Grades: {exam_grades}")
+print(f"Avarage Grade of the Class:{avarage_grade}")
+
+Output:
+Student Name: ('Zeynep', 'Fatma', 'Meryem')
+Exam Grades: (90, 95, 100)
+Avarage Grade of the Class:95.0
+
+2. Personal Info Dictionary – store and print user info using key-valuepairs.
+
+student_info = {
+    "student_name": "Zeynep Selin Buyruk",
+    "student_class" : 3,
+    "email_adress": "zeynepselin.buyruk@st.uskudar.edu.tr"
+}
+print(f"Student Name: {student_info['student_name']}")
+print(f"Class: {student_info['student_class']}")
+print(f"Email Adress: {student_info['email_adress']}")
+Output:
+Student Name: Zeynep Selin Buyruk
+Class: 3
+Email Adress: zeynepselin.buyruk@st.uskudar.edu.tr
+3. Tuple Challenge – demonstrate immutability with tuple examples
+
+citizen_identity = ("11111111111", "TR")
+
+print(f"Citizen Info: {citizen_identity}")
+print(f"National ID No: {citizen_identity[0]}")
+print("Changing the National ID...")
+citizen_identity[0] = "99999999999"
+
+Output: 
+TypeError: 'tuple' object does not support item assignment
+
+
+4. Set Operations – compare sets and show common, unique, andtotal
+
+pencil_case_1 = {"pencil", "rubber", "ruler", "pen"}
+pencil_case_2 = {"pencil", "notebook", "marker", "pen"}
+print("Items in Case 1:", pencil_case_1)
+print("Items in Case 2:", pencil_case_2)
+
+common_items = pencil_case_1.intersection(pencil_case_2)
+print("Common Items:", common_items)
+
+unique_to_case_1 = pencil_case_1.difference(pencil_case_2)
+print("Unique to Case 1:", unique_to_case_1)
+
+total_inventory = pencil_case_1.union(pencil_case_2)
+print("Total Inventory:", total_inventory)
+
+Output:
+Items in Case 1: {'pen', 'ruler', 'pencil', 'rubber'}
+Items in Case 2: {'pen', 'marker', 'notebook', 'pencil'}
+Common Items: {'pen', 'pencil'}
+Unique to Case 1: {'ruler', 'rubber'}
+Total Inventory: {'rubber', 'pen', 'ruler', 'marker', 'notebook', 'pencil'}
+
+Step 3 – Loops (for & while)
+
+1.Multiplication Table – print 1–10 multiplication results for a user input number.
+
+number = int(input("Enter a number (1-10) to see its multiplication table: "))
+
+if 1 <= number <= 10:
+    for i in range(1, 11):
+        result = number * i
+        print(f"{number} x {i} = {result}")
+else:
+    print("Invalid input! Please enter a number between 1 and 10.")
+
+Output:
+Enter a number (1-10) to see its multiplication table: 2
+2 x 1 = 2
+2 x 2 = 4
+2 x 3 = 6
+2 x 4 = 8
+2 x 5 = 10
+2 x 6 = 12
+2 x 7 = 14
+2 x 8 = 16
+2 x 9 = 18
+2 x 10 = 20
+
+2. Number Guessing Game – use random.randint and while loop until correct
+
+import random
+
+print("**Number Guessing Game**")
+
+random_number = random.randint(1, 10)
+guess = 0
+
+while guess != random_number:
+    guess = int(input("Guess a number (1-10): "))
+
+    if guess < 1 or guess > 10:
+        print("Please enter a number between 1 and 10.")
+    elif guess < random_number:
+        print("Too low! Try a larger number.")
+    elif guess > random_number:
+        print("Too high! Try a smaller number.")
+    else:
+        print("Correct!")
+
+Output:
+**Number Guessing Game**
+Guess a number (1-10): 11
+Please enter a number between 1 and 10.
+Guess a number (1-10): 5
+Too low! Try a larger number.
+Guess a number (1-10): 7
+Too low! Try a larger number.
+Guess a number (1-10): 9
+Too low! Try a larger number.
+Guess a number (1-10): 10
+Correct!
+
+3. Pattern Printing – use nested loops to draw a pyramid of stars.
+
+total_rows = 10
+
+for row in range(1, total_rows + 1):
+    for space in range(total_rows - row):
+        print(" ", end="")
+    
+    for star in range(row):
+        print("* ", end="")
+    
+    print()
+
+Output:
+         * 
+        * * 
+       * * * 
+      * * * * 
+     * * * * * 
+    * * * * * * 
+   * * * * * * * 
+  * * * * * * * * 
+ * * * * * * * * * 
+* * * * * * * * * *
+
+4. Simple Menu System – implementwhileTrue +breaktocreatea text based menu.
+
+while True:
+    print("1. Play Music")
+    print("2. Next Song")
+    print("3. Exit")
+
+    choice = input("Select: ")
+
+    if choice == "1":
+        print("Music started...")
+    elif choice == "2":
+        print("Skipping to next music...")
+    elif choice == "3":
+        print("Closing app...")
+        break
+    else:
+        print("Invalid choice! Please enter one of these numbers 1-2-3.")
+
+Output:
+1. Play Music
+2. Next Song
+3. Exit
+Select: 1
+Music started...
+1. Play Music
+2. Next Song
+3. Exit
+Select: 2
+Skipping to next music...
+1. Play Music
+2. Next Song
+3. Exit
+Select: 4
+Invalid choice! Please enter one of these numbers 1-2-3.
+1. Play Music
+2. Next Song
+3. Exit
+Select: 3
+Closing app...
+
+        Step 4– Match–Case Statements
+
+1. Day of the WeekChecker – mapnumbers1–7to week day names.
+
+day_number = int(input("Please enter a number between 1 and 7 to see that day of the week."))
+
+match day_number:
+    case 1:
+        print("Monday")
+    case 2:
+        print("Tuesday")
+    case 3:
+        print("Wednesday")
+    case 4:
+        print("Thursday")
+    case 5:
+        print("Friday")
+    case 6:
+        print("Saturday")
+    case 7:
+        print("Sunday")
+    case _:
+        print("Error: Wrong input. Please enter a number between 1 and 7.")
+       Output:
+Please enter a number between 1 and 7 to see that day of the week.1
+Monday
+     
+2. Simple Calculator – perform basic math operations using match–case.
+
+x = int(input("Number 1: "))
+y = int(input("Number 2: "))
+operation = input("Select an operation (add, subtract, multiply, divide): ").lower()
+
+match operation:
+    case "add":
+        print(f"Result: {x + y}")
+    case "subtract":
+        print(f"Result: {x - y}")
+    case "multiply":
+        print(f"Result: {x * y}")
+    case "divide":
+        if y != 0:
+            print(f"Result: {x / y}")
+        else:
+            print("Error: Division by zero is not allowed!")
+    case _:
+        print("Invalid operation selected.")
+
+Output:
+Number 1: 4
+Number 2: 5
+Select an operation (add, subtract, multiply, divide): multiply
+Result: 20
+
+
+
+
+
+3. HTTP Status Code Interpreter– explain meaning of HTTP codes (200, 404, 500).
+
+code = int(input("Enter code (200,404 or 500): "))
+
+match code:
+    case 200:
+        print("200 means Succes")
+    case 404:
+        print("404 means Not Found")
+    case 500:
+        print("500 means Server Error")
+    case _:
+        print("Unknown Error")
+
+Output:
+Enter code (200,404 or 500): 404
+404 means Not Found
+
+4. Nested Pattern Matching – handle tuple-based commands using pattern matching.
+
+def handle_command(data):
+    match data:
+        case ("admin", (key, value)):
+            print(f"Admin Action: {key} = {value}")
+
+        case ("quit",):
+            print("Program ended.")
+
+        case _:
+            print("Unknown command, please try again.")
+
+handle_command(("admin", ("password", "1234")))
+handle_command(("quit",))
+
+Output:
+Admin Action: password = 1234
+Program ended.
+
+
+
+
+
